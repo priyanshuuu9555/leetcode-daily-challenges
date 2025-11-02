@@ -1,0 +1,63 @@
+2257-CountUnguardedCells.java 
+
+class Solution {
+    public int countUnguarded(int m, int n, int[][] guards, int[][] walls) {
+        int[][] grid = new int[m][n]; 
+        // 0 = empty, 1 = wall, 2 = guard, 3 = guarded
+
+        // mark guards
+        for (int i = 0; i < guards.length; i++) {
+            int r = guards[i][0];
+            int c = guards[i][1];
+            grid[r][c] = 2;
+        }
+
+        // mark walls
+        for (int i = 0; i < walls.length; i++) {
+            int r = walls[i][0];
+            int c = walls[i][1];
+            grid[r][c] = 1;
+        }
+
+        // for each guard, check 4 directions
+        for (int i = 0; i < guards.length; i++) {
+            int r = guards[i][0];
+            int c = guards[i][1];
+
+            // go up
+            for (int x = r - 1; x >= 0; x--) {
+                if (grid[x][c] == 1 || grid[x][c] == 2) break;
+                grid[x][c] = 3;
+            }
+
+            // go down
+            for (int x = r + 1; x < m; x++) {
+                if (grid[x][c] == 1 || grid[x][c] == 2) break;
+                grid[x][c] = 3;
+            }
+
+            // go left
+            for (int y = c - 1; y >= 0; y--) {
+                if (grid[r][y] == 1 || grid[r][y] == 2) break;
+                grid[r][y] = 3;
+            }
+
+            // go right
+            for (int y = c + 1; y < n; y++) {
+                if (grid[r][y] == 1 || grid[r][y] == 2) break;
+                grid[r][y] = 3;
+            }
+        }
+
+        // count unguarded empty cells
+        int count = 0;
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (grid[i][j] == 0)
+                    count++;
+            }
+        }
+
+        return count;
+    }
+}
